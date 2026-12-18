@@ -558,27 +558,22 @@ th {
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--border);
-    padding: 12px 12px 10px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    padding: 12px;
   }
   .brand {
     padding: 0 4px 10px;
   }
   .nav-list {
-    flex-direction: row;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     margin-top: 10px;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
   }
   .nav-item {
-    white-space: nowrap;
-    padding: 8px 12px;
-    font-size: 13px;
-    flex-shrink: 0;
+    white-space: normal;
+    padding: 9px 10px;
+    font-size: 12px;
+    line-height: 1.25;
   }
   .sidebar-footer {
     display: flex;
@@ -587,7 +582,7 @@ th {
     flex-wrap: wrap;
     gap: 6px;
     padding-top: 8px;
-    margin-top: 4px;
+    margin-top: 8px;
   }
   .conn-pill { margin-bottom: 0; }
   .main-content { padding: 14px; }
@@ -598,4 +593,5 @@ th {
   .chart-wrap { height: 220px; }
   .alert-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
   .auth-card { padding: 20px; }
+  .lcd-screen { font-size: clamp(12px, 3.4vw, 18px); letter-spacing: 0.5px; padding: 10px 12px; }
 }
