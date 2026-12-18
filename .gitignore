@@ -1,0 +1,5 @@
+node_modules/
+smart_kitchen.db
+.env
+*.log
+.DS_Store

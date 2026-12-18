@@ -1,0 +1,22 @@
+{
+  "name": "web_de_tai_lap_trinh_nhung",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "bridge": "node proteus-bridge.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@serialport/parser-readline": "^13.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "serialport": "^13.0.0",
+    "sql.js": "^1.17.0",
+    "ws": "^8.23.3"
+  }
+}
