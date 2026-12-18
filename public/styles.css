@@ -17,11 +17,13 @@
   padding: 0;
 }
 
-body {
+html, body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .app-shell {
@@ -141,6 +143,7 @@ body {
 
 .main-content {
   flex: 1;
+  min-width: 0;
   padding: 24px 28px;
   overflow-y: auto;
 }
@@ -167,8 +170,8 @@ body {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .mode-pill {
@@ -237,7 +240,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
@@ -276,12 +280,13 @@ body {
   background: #1a4d2e;
   border: 4px solid #334155;
   border-radius: 10px;
-  padding: 14px 18px;
+  padding: 12px 14px;
   font-family: 'Consolas', 'Courier New', monospace;
   color: #a7f3d0;
-  font-size: 20px;
-  letter-spacing: 2px;
+  font-size: clamp(13px, 3.6vw, 20px);
+  letter-spacing: clamp(0.5px, 0.3vw, 2px);
   box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.6);
+  overflow-x: auto;
 }
 
 .lcd-line {
@@ -549,6 +554,48 @@ th {
 
 @media (max-width: 768px) {
   .app-shell { flex-direction: column; }
-  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 12px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    padding: 0 4px 10px;
+  }
+  .nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    margin-top: 10px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-item {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .sidebar-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .conn-pill { margin-bottom: 0; }
+  .main-content { padding: 14px; }
+  .topbar { flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .topbar h1 { font-size: 19px; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .quick-devices { grid-template-columns: 1fr; }
+  .chart-wrap { height: 220px; }
+  .alert-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .auth-card { padding: 20px; }
 }
